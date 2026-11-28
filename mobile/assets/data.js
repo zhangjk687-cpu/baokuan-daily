@@ -20,68 +20,33 @@
      vcls      判断样式（follow / watch / avoid）
      url       查看原品链接
      img       产品照片（assets/ 下的图片文件）
-   当前内容：2026-11-28 正刊
+   当前内容：2026-11-29 正刊
    ============================================================ */
 
-var DATA_DATE = "2026-11-28";
+var DATA_DATE = "2026-11-29";
 var EDITION = "正刊";
 // 面板顶栏日期、统计、下载链接都从上面两个变量读，不写死在 index.html。
 
 var PRODUCTS = [
-  { n:1, platform:"Facebook", name:"真空封口机 Chef Preserve Vacuum Sealer",
-    price:"$59.00", priceNote:"原价 $154，黑五 62% OFF，官网实测",
-    sales:"投放时长 9 天（2026-11-19 至 2026-11-28），同一素材 5 条广告在投，官网评分 4.8 分（10,000+ 评价），官网称 1M+ 顾客",
-    time:"数据时间段 2026-11-19 至 2026-11-28；采集日期 2026-11-28",
-    point:"一键抽真空封口，锁住食物新鲜、延长保鲜期。",
+  { n:1, platform:"Facebook", name:"TheraPexa™ Neck & Shoulder Massager V2 无线颈肩按摩器",
+    price:"$119.99", priceNote:"原价 $269.99，黑五 55% OFF，落地页实测",
+    sales:"投放时长 4 天（2026-11-25 至 2026-11-29），Trustpilot 评分 4.5/5（Excellent），页面称 100,000+ Necks Saved，FDA Cleared 二类医疗器械",
+    time:"数据时间段 2026-11-25 至 2026-11-29；采集日期 2026-11-29",
+    point:"无线指压加热门敷深层按摩，FDA 二类认证，黑五 5.5 折居家缓解颈肩痛。",
     verdict:"可以观望", vcls:"watch",
-    url:"https://chefpreserve.com/", img:"assets/image1.jpg" },
-  { n:2, platform:"Facebook", name:"每日组合：便携意式浓缩咖啡机 + 榨汁机 The Daily Duo: Espresso Maker + Blender（Sipwell）",
-    price:"$75.59", priceNote:"原价 $94.49，落地页实测黑五价",
-    sales:"投放时长 19 天（2026-11-09 至 2026-11-28），页面黑五倒计时剩余约 3 天，页面未显示评价数",
-    time:"数据时间段 2026-11-09 至 2026-11-28；采集日期 2026-11-28",
-    point:"意式浓缩咖啡机加便携榨汁机二合一，居家通勤一机两用。",
+    url:"https://www.trytherapexa.com/products/therapexa-neck-and-shoulder-massager-v2", img:"assets/image1.jpg" },
+  { n:2, platform:"Facebook", name:"Vera's Copper Root 纯铜手镯",
+    price:"$44.99", priceNote:"原价 $229.99，落地页实测",
+    sales:"投放时长 22 天（2026-11-07 至 2026-11-29），评分 4.9/5，10,000+ customers，页面称 WORN BY 12,000+ WOMEN、92% 已售，该系列 BESTSELLER 首位",
+    time:"数据时间段 2026-11-07 至 2026-11-29；采集日期 2026-11-29",
+    point:"99.9% 纯铜手工手镯、可调尺寸，圣诞送礼、30 天保证。",
     verdict:"可以观望", vcls:"watch",
-    url:"https://sipwell.net/products/the-daily-duo", img:"assets/image2.jpg" },
-  { n:3, platform:"Facebook", name:"儿童红外激光对战枪套装（含靶标射击投影仪） Children Laser Battle Gun Set with Target Shooting Projector（Munichsunny）",
-    price:"$99.99", priceNote:"原价 $199.98，5 折，落地页实测",
-    sales:"投放时长 15 天（2026-11-13 至 2026-11-28），同款另有 Lilingg、Kariney 多广告主在投，评分 4.9/5",
-    time:"数据时间段 2026-11-13 至 2026-11-28；采集日期 2026-11-28",
-    point:"红外激光对战枪加投影靶标，支持多人对战，圣诞送礼佳品。",
+    url:"https://veras-copper.com/collections/limited-sale", img:"assets/image2.jpg" },
+  { n:3, platform:"阿里国际站", name:"Darius 无线指压颈肩按摩器（带加热，2000mAh）",
+    price:"$15.00/件（1–999 件；≥1000 件 $9.80/件），起订量 1 件", priceNote:"",
+    sales:"已售 7,089 件，#4 爆款商品（CB 认证颈肩按摩器），供应商第 17 名肩颈部按摩仪畅销供应商；店铺评分 5.0（46 条），准时发货率 90.5%，6 年实力工厂；供应商 Xiamen Darius Intelligent Technology Co., Ltd.",
+    time:"数据时间段 2026-11-29；采集日期 2026-11-29",
+    point:"无线指压加加热、2000mAh 电池，起订 1 件，已售 7,089 件的爆款颈肩按摩器。",
     verdict:"可以观望", vcls:"watch",
-    url:"https://munichsunny.com/products/children-laser-battle-gun-set-with-target-shooting-projector", img:"assets/image3.jpg" },
-  { n:4, platform:"TikTok", name:"HydroJug Traveler",
-    price:"$25.49", priceNote:"TokConnect 榜单价，TikTok Shop，USD",
-    sales:"近7日营收 $118,990，环比 +876%，7 日卖出 约 4.7 千件，4174 位达人带货（TokConnect 估算，非平台官方）",
-    time:"数据时间段 2026-11-19 至 2026-11-25；采集日期 2026-11-27",
-    point:"32/40oz 大容量保温旅行水杯，带手柄与翻盖吸管，防漏、可进杯架，冷饮保冷 24 小时。",
-    verdict:"值得跟进", vcls:"follow",
-    url:"https://tokconnect.com/trends/tiktok-shop/rising-products/", img:"assets/image4.jpg" },
-  { n:5, platform:"TikTok", name:"Shark Air Purifier with True HEPA",
-    price:"$199.99", priceNote:"TokConnect 榜单价，TikTok Shop，USD",
-    sales:"近7日营收 $125,990，环比 +629%，7 日卖出 约 630 件，79 位达人带货（TokConnect 估算，非平台官方）",
-    time:"数据时间段 2026-11-19 至 2026-11-25；采集日期 2026-11-27",
-    point:"True HEPA 多层过滤空气净化器，带 Clean Sense IQ 实时空气质量显示，可捕捉 99.98% 细微颗粒物。",
-    verdict:"值得跟进", vcls:"follow",
-    url:"https://tokconnect.com/trends/tiktok-shop/rising-products/", img:"assets/image5.jpg" },
-  { n:6, platform:"TikTok", name:"Amp Kit Holiday Edition by Point of View Beauty",
-    price:"$35.00", priceNote:"TokConnect 榜单价，TikTok Shop，USD",
-    sales:"近7日营收 $81,240，环比 +575%，7 日卖出 约 2.3 千件，400 位达人带货（TokConnect 估算，非平台官方）",
-    time:"数据时间段 2026-11-19 至 2026-11-25；采集日期 2026-11-27",
-    point:"节日限定美妆套装：滋养精华 + 釉面妆前乳 + 保湿绵密面霜三件套，配金属银色收纳包。",
-    verdict:"值得跟进", vcls:"follow",
-    url:"https://tokconnect.com/trends/tiktok-shop/rising-products/", img:"assets/image6.jpg" },
-  { n:7, platform:"Amazon", name:"Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation | Live Translation, Heart Rate Sensing, Hearing Aid Feature, Bluetooth Headphones, Spatial Audio, USB-C Charging",
-    price:"$149.00", priceNote:"apiguru Best Sellers 接口，USD",
-    sales:"Best Sellers 第 1 名，评分 4.4/5，18,427 条评价",
-    time:"采集日期 2026-11-27",
-    point:"主动降噪真无线耳机，支持实时翻译、心率监测与助听功能，空间音频，USB-C 充电。",
-    verdict:"可以观望", vcls:"watch",
-    url:"https://www.amazon.com/Apple-Cancellation-Translation-Headphones-High-Fidelity/dp/B0FQFB8FMG/ref=zg_bs_g_electronics_d_sccl_1/131-8178280-3618421?psc=1", img:"assets/image7.jpg" },
-  { n:8, platform:"阿里国际站", name:"迷你投影仪 HY300 Topleo Mini Projector HY300",
-    price:"$33.91/件（1–99 件，原价 $39.90，85 折；100–999 件 $31.99；≥1000 件 $30.99），起订量 1 件", priceNote:"",
-    sales:"已售 843 件，产品评分 5.0（12 评价），供应商店铺评分 4.3/5（4349 条），准时发货率 99.5%，响应时间 ≤2 小时，线上营收 $1M–$2M；供应商 Shenzhen Topleo Technology Limited，11 年",
-    time:"数据时间段 2026-11-28；采集日期 2026-11-28",
-    point:"安卓 14、720P、350 ANSI 流明，短焦 0.8:1，可投 100 英寸大屏，3 年保修。",
-    verdict:"值得跟进", vcls:"follow",
-    url:"https://www.alibaba.com/product-detail/Topleo-Mini-Projector-Hy300-Pro-Projecteur_1601072905240.html", img:"assets/image8.jpg" }
+    url:"https://www.alibaba.com/product-detail/Darius-Factory-Wireless-Shiatsu-Neck-Shoulder_1601562090810.html", img:"assets/image3.jpg" }
 ];
