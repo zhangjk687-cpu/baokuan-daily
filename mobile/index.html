@@ -294,6 +294,7 @@
       function renderChips(){
         chipsEl.innerHTML = "";
         FILTERS.forEach(function(f){
+          if(f.key !== "全部" && countFor(f.key) === 0) return;
           var b = document.createElement("button");
           b.type = "button";
           b.className = "chip" + (f.key === current ? " active" : "");
@@ -311,7 +312,7 @@
       function cardHTML(p){
         var priceHTML = esc(p.price) + (p.priceNote ? ' <span class="from">' + esc(p.priceNote) + "</span>" : "");
         return '<article class="card">' +
-          '<figure><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" /></figure>' +
+          '<figure><img src="' + p.img + '" alt="' + esc(p.name) + '" /></figure>' +
           '<div class="card-body">' +
             '<div class="meta-row">' +
               '<span class="seq">NO.' + (p.n < 10 ? "0" + p.n : p.n) + '</span>' +

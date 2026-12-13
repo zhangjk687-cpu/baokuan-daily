@@ -316,7 +316,9 @@ document.querySelectorAll(".fbtn").forEach(function(b){
   var cntEl = b.querySelector(".cnt");
   if (!cntEl) return;
   var f = b.getAttribute("data-f");
-  cntEl.textContent = (f === "all") ? PRODUCTS.length : (platCounts[f] || 0);
+  var c = (f === "all") ? PRODUCTS.length : (platCounts[f] || 0);
+  cntEl.textContent = c;
+  if (f !== "all" && c === 0) b.style.display = "none";
 });
 var dlBtnEl = document.getElementById("dlBtn");
 if (dlBtnEl) {
@@ -333,7 +335,7 @@ var rowsEl = document.getElementById("rows");
 var html = "";
 PRODUCTS.forEach(function(p){
   html += '<article class="row" data-plat="'+esc(p.platform)+'">'
-    + '<div><img class="thumb" src="'+p.photo+'" alt="'+esc(p.name)+' 产品图" loading="lazy"></div>'
+    + '<div><img class="thumb" src="'+p.photo+'" alt="'+esc(p.name)+' 产品图"></div>'
     + '<div><span class="pno">NO.'+(p.id<10?"0":"")+p.id+'</span><div class="pname">'+esc(p.name)+'</div><br><span class="plat">'+esc(p.platform)+'</span></div>'
     + '<div class="price price-cell">'+esc(p.price)+(p.priceNote?'<span class="note">'+esc(p.priceNote)+'</span>':'')+'</div>'
     + '<div class="cell sales" data-lab="销售数据">'+esc(p.salesData)+'</div>'
