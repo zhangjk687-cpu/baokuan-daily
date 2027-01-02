@@ -6,7 +6,10 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>凯哥社媒工作室每日全球爆款</title>
-<style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
       :root{
         --navy:#081F5C;
         --navy-deep:#05163F;
@@ -271,7 +274,8 @@
         { key:"Reddit", label:"Reddit" },
         { key:"X", label:"X" },
         { key:"Amazon", label:"Amazon" },
-        { key:"阿里国际站", label:"阿里国际站" }
+        { key:"阿里国际站", label:"阿里国际站" },
+        { key:"Walmart", label:"Walmart" }
       ];
 
       var listEl = document.getElementById("list");
@@ -288,7 +292,16 @@
       }
 
       function esc(s){
-        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+          .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+      }
+
+      // 只允许 https 外链和站内相对路径（如 assets/image1.jpg），其余一律降为 "#"
+      function safeUrl(u){
+        u = String(u == null ? "" : u).trim();
+        if(/^https:\/\//i.test(u)) return u;
+        if(/^[a-z0-9._\-\/]+$/i.test(u) && u.indexOf("//") !== 0) return u;
+        return "#";
       }
 
       function renderChips(){
@@ -312,12 +325,12 @@
       function cardHTML(p){
         var priceHTML = esc(p.price) + (p.priceNote ? ' <span class="from">' + esc(p.priceNote) + "</span>" : "");
         return '<article class="card">' +
-          '<figure><img src="' + p.img + '" alt="' + esc(p.name) + '" /></figure>' +
+          '<figure><img src="' + esc(safeUrl(p.img)) + '" alt="' + esc(p.name) + '" /></figure>' +
           '<div class="card-body">' +
             '<div class="meta-row">' +
               '<span class="seq">NO.' + (p.n < 10 ? "0" + p.n : p.n) + '</span>' +
               '<span class="platform">' + esc(p.platform) + '</span>' +
-              '<span class="verdict ' + p.vcls + '">' + esc(p.verdict) + '</span>' +
+              '<span class="verdict ' + esc(p.vcls) + '">' + esc(p.verdict) + '</span>' +
             '</div>' +
             '<h2>' + esc(p.name) + '</h2>' +
             '<p class="price">' + priceHTML + '</p>' +
@@ -326,7 +339,7 @@
               '<div class="field"><dt>时间</dt><dd>' + esc(p.time) + '</dd></div>' +
               '<div class="field"><dt>卖点</dt><dd class="point">' + esc(p.point) + '</dd></div>' +
             '</dl>' +
-            '<a class="view-btn" href="' + p.url + '" target="_blank" rel="noopener noreferrer">查看原品</a>' +
+            '<a class="view-btn" href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer">查看原品</a>' +
           '</div>' +
         '</article>';
       }

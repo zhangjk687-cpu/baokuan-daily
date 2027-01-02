@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>凯哥社媒工作室每日全球爆款</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#081F5C;
@@ -247,6 +250,7 @@ footer .fbrand{font-family:"Noto Serif SC",serif;color:var(--navy);font-size:14p
       <button class="fbtn" data-f="Reddit">Reddit<span class="cnt"></span></button>
       <button class="fbtn" data-f="X">X<span class="cnt"></span></button>
       <button class="fbtn" data-f="Amazon">Amazon<span class="cnt"></span></button>
+      <button class="fbtn" data-f="Walmart">Walmart<span class="cnt"></span></button>
       <button class="fbtn" data-f="阿里国际站">阿里国际站<span class="cnt"></span></button>
     </div>
     <div class="toolbar-right">
@@ -330,19 +334,27 @@ if (footerDateEl) footerDateEl.textContent = DATE_STR;
 var showCountInitEl = document.getElementById("showCount");
 if (showCountInitEl) showCountInitEl.textContent = PRODUCTS.length;
 
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function safeUrl(u){
+  if (typeof u !== "string") return "#";
+  if (/^https:\/\//i.test(u)) return u;
+  if (/^assets\/[A-Za-z0-9._\-\/]+$/.test(u)) return u;
+  return "#";
+}
 var rowsEl = document.getElementById("rows");
 var html = "";
 PRODUCTS.forEach(function(p){
+  var idNum = parseInt(p.id, 10) || 0;
+  var vc = (["go","watch","stop"].indexOf(p.verdictClass) >= 0) ? p.verdictClass : "watch";
   html += '<article class="row" data-plat="'+esc(p.platform)+'">'
-    + '<div><img class="thumb" src="'+p.photo+'" alt="'+esc(p.name)+' 产品图"></div>'
-    + '<div><span class="pno">NO.'+(p.id<10?"0":"")+p.id+'</span><div class="pname">'+esc(p.name)+'</div><br><span class="plat">'+esc(p.platform)+'</span></div>'
+    + '<div><img class="thumb" src="'+esc(safeUrl(p.photo))+'" alt="'+esc(p.name)+' 产品图"></div>'
+    + '<div><span class="pno">NO.'+(idNum<10?"0":"")+idNum+'</span><div class="pname">'+esc(p.name)+'</div><br><span class="plat">'+esc(p.platform)+'</span></div>'
     + '<div class="price price-cell">'+esc(p.price)+(p.priceNote?'<span class="note">'+esc(p.priceNote)+'</span>':'')+'</div>'
     + '<div class="cell sales" data-lab="销售数据">'+esc(p.salesData)+'</div>'
     + '<div class="cell time" data-lab="时间">'+esc(p.time)+'</div>'
     + '<div class="cell sell" data-lab="卖点">'+esc(p.sellingPoint)+'</div>'
-    + '<div class="verdict"><span class="tag '+p.verdictClass+'">'+esc(p.verdict)+'</span>'
-    + '<a class="view-btn" href="'+p.sourceUrl+'" target="_blank" rel="noopener noreferrer">查看原品 &#8599;</a></div>'
+    + '<div class="verdict"><span class="tag '+vc+'">'+esc(p.verdict)+'</span>'
+    + '<a class="view-btn" href="'+esc(safeUrl(p.sourceUrl))+'" target="_blank" rel="noopener noreferrer">查看原品 &#8599;</a></div>'
     + '</article>';
 });
 rowsEl.innerHTML = html;
